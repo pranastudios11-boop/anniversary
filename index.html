@@ -158,7 +158,7 @@ function layoutMessage(){
   const lines = main.map(t => [t,big]);
   const name = CONFIG.name.trim();
   // On a phone the names take a line each, so the letters stay big enough to read.
-  const names = !name ? [] : w > h*1.1 ? [name] : name.split(/(?<=&)\s+/);
+  const names = !name ? [] : w > h*1.1 ? [name] : name.replace(/&\s+/, '&\n').split('\n');
   if (names.length){ const s = Math.min(w*.88/Math.max(...names.map(width)), big*.92); for (const t of names) lines.push([t,s]); }
   const heart = big*.95;
   let y = h/2 - (lines.reduce((a,l) => a+l[1]*1.12, 0)+heart*1.3)/2;
